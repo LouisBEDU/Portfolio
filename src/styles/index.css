@@ -1,1 +1,105 @@
 @import "tailwindcss";
+@import "@fontsource-variable/anybody/wdth.css";
+@import "@fontsource-variable/schibsted-grotesk/index.css";
+
+@theme {
+  --color-ink: #0b0b0b;
+  --color-mint: #1fe587;
+  --color-tangerine: #ff7a3d;
+  --color-periwinkle: #93a8ff;
+  --color-focus: #2f4bff;
+
+  --font-sans: "Schibsted Grotesk Variable", system-ui, sans-serif;
+  --font-display: "Anybody Variable", "Arial Black", sans-serif;
+
+  --shadow-card: 8px 8px 0 var(--color-ink);
+  --shadow-feature: 10px 10px 0 var(--color-ink);
+  --shadow-button: 5px 5px 0 var(--color-ink);
+  --shadow-chip: 4px 4px 0 var(--color-ink);
+
+  --animate-type: type 0.26s linear both;
+
+  @keyframes type {
+    50% {
+      transform: translate(1.1cqw, 1.1cqw);
+      box-shadow: 0 0 0 var(--color-ink);
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 1.5rem;
+  }
+
+  body {
+    @apply bg-white font-sans text-lg/relaxed text-ink;
+  }
+
+  :focus-visible {
+    outline: 4px solid var(--color-focus);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+/* Titres : Anybody, très gras et élargi. */
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-stretch: 120%;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+/* Élément qui s'enfonce dans son ombre, comme une touche de clavier. */
+@utility pressable {
+  transition:
+    transform 0.09s linear,
+    box-shadow 0.09s linear;
+
+  &:hover {
+    transform: translate(3px, 3px);
+    box-shadow: 2px 2px 0 var(--color-ink);
+  }
+
+  &:active,
+  &[aria-pressed="true"] {
+    transform: translate(4px, 4px);
+    box-shadow: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+/* Grande touche de l'accueil : ses dimensions suivent la largeur du clavier. */
+@utility keycap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1 / 0.92;
+  border: clamp(3px, 0.4cqw, 5px) solid var(--color-ink);
+  border-radius: 1.8cqw;
+  box-shadow: 1.1cqw 1.1cqw 0 var(--color-ink);
+  animation: var(--animate-type);
+  transition:
+    transform 0.09s linear,
+    box-shadow 0.09s linear;
+
+  &:hover {
+    transform: translate(1.1cqw, 1.1cqw);
+    box-shadow: 0 0 0 var(--color-ink);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+    transition: none;
+  }
+}
